@@ -1,0 +1,33 @@
+﻿@{
+    ViewData["Title"] = "Administración";
+}
+
+<div class="container mt-4">
+    <h2 class="text-danger"><i class="bi bi-shield-lock-fill"></i> Panel de Administrador</h2>
+    <p class="lead">Bienvenido al sistema de gestión interna.</p>
+    <hr />
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card border-danger mb-3">
+                <div class="card-body text-center">
+                    <h1 class="display-4"><i class="bi bi-people-fill"></i></h1>
+                    <h3>Usuarios</h3>
+                    <p>Ver lista completa de pasajeros registrados.</p>
+                    <a asp-action="Usuarios" class="btn btn-danger">Gestionar Usuarios</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card border-success mb-3">
+                <div class="card-body text-center">
+                    <h1 class="display-4"><i class="bi bi-bar-chart-fill"></i></h1>
+                    <h3>Reportes</h3>
+                    <p>Ver balance financiero y estadísticas.</p>
+                    <a asp-action="Reportes" class="btn btn-success">Ver Finanzas</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

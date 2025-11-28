@@ -1,0 +1,29 @@
+﻿@{
+    ViewData["Title"] = "Adquirir Tarjeta";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h4>Adquirir Nueva Tarjeta</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create">
+
+                        <div class="mb-3">
+                            <label class="control-label">Tipo de Tarjeta</label>
+                            <select name="IdTipoTarjeta" class="form-control" asp-items="ViewBag.IdTipoTarjeta"></select>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success">Generar Tarjeta</button>
+                            <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

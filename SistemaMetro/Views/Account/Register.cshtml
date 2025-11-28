@@ -1,0 +1,53 @@
+﻿@model SistemaMetro.Models.Usuario
+
+@{
+    ViewData["Title"] = "Registro de Usuario";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white text-center">
+                    <h3>Registro de Pasajero</h3>
+                </div>
+                <div class="card-body">
+
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger">@ViewBag.Error</div>
+                    }
+
+                    <form asp-action="Register" method="post">
+
+                        <div class="mb-3">
+                            <label class="form-label">DNI</label>
+                            <input type="text" name="DNI" class="form-control" required maxlength="8" placeholder="Ingresa tu DNI" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Nombre Completo</label>
+                            <input type="text" name="NombreCompleto" class="form-control" required placeholder="Nombres y Apellidos" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Correo Electrónico</label>
+                            <input type="email" name="Correo" class="form-control" required placeholder="correo@ejemplo.com" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Contraseña</label>
+                            <input type="password" name="password" class="form-control" required placeholder="******" />
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success">Registrarme</button>
+                            <a asp-controller="Account" asp-action="Login" class="btn btn-link">¿Ya tienes cuenta? Inicia sesión</a>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

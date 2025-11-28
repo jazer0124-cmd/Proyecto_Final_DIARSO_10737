@@ -1,0 +1,23 @@
+﻿@{
+    ViewData["Title"] = "Reporte Financiero";
+}
+
+<div class="container mt-4">
+    <h3>📊 Reporte de Operaciones</h3>
+    <a asp-action="Index" class="btn btn-outline-secondary mb-4">Volver al Panel</a>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="alert alert-success text-center">
+                <h4>Ingresos Totales (Recargas)</h4>
+                <h1 class="display-3 fw-bold">S/ @ViewBag.Ingresos</h1>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="alert alert-info text-center">
+                <h4>Viajes Realizados</h4>
+                <h1 class="display-3 fw-bold">@ViewBag.Viajes</h1>
+            </div>
+        </div>
+    </div>
+</div>

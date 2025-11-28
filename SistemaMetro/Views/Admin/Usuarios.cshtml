@@ -1,0 +1,70 @@
+﻿@model IEnumerable<SistemaMetro.Models.Usuario>
+
+@{
+    ViewData["Title"] = "Lista de Usuarios";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3>📂 Padrón de Usuarios Registrados</h3>
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Volver al Panel
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            <table class="table table-hover table-bordered mb-0 align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th class="text-center">ID</th>
+                        <th>DNI</th>
+                        <th>Nombre Completo</th>
+                        <th>Correo Electrónico</th>
+                        <th class="text-center">Rol</th>
+                        <th class="text-center">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="text-center">@item.IdUsuario</td>
+                            <td class="fw-bold">@item.DNI</td>
+                            <td>@item.NombreCompleto</td>
+                            <td>@item.Correo</td>
+                            <td class="text-center">
+                                @if (item.IdRol == 1)
+                                {
+                                    <span class="badge bg-danger">ADMINISTRADOR</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-primary">PASAJERO</span>
+                                }
+                            </td>
+                            <td class="text-center">
+                                @if (item.IdRol != 1)
+                                {
+                                    <form asp-action="EliminarUsuario" asp-route-id="@item.IdUsuario" method="post">
+                                        <button type="submit" class="btn btn-danger btn-sm"
+                                                title="Eliminar usuario y sus datos"
+                                                onclick="return confirm('¿Estás seguro de eliminar a @item.NombreCompleto?\n\nADVERTENCIA: Se borrarán permanentemente sus tarjetas y su historial de transacciones.');">
+                                            <i class="bi bi-trash-fill"></i> Eliminar
+                                        </button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <span class="text-muted fst-italic" style="font-size: 0.85rem;">
+                                        <i class="bi bi-shield-lock"></i> Protegido
+                                    </span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

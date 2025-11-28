@@ -1,0 +1,92 @@
+﻿@model IEnumerable<SistemaMetro.Models.Tarjeta>
+
+@{
+    ViewData["Title"] = "Mis Tarjetas";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>💳 Mis Tarjetas de Transporte</h2>
+        <a asp-action="Create" class="btn btn-primary shadow">
+            <i class="bi bi-plus-circle"></i> + Nueva Tarjeta
+        </a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info text-center">
+            <h4>No tienes tarjetas registradas.</h4>
+            <p>Adquiere tu primera tarjeta para empezar a viajar.</p>
+            <a asp-action="Create" class="btn btn-outline-primary">Adquirir Tarjeta Ahora</a>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var item in Model)
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="card border-primary h-100 shadow-sm">
+
+                        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                            <span class="fw-bold">@item.IdTipoTarjetaNavigation?.Nombre</span>
+                            <span>#@item.IdTarjeta</span>
+                        </div>
+
+                        <div class="card-body text-center">
+                            <h5 class="card-title" style="letter-spacing: 2px;">@item.NumeroTarjeta</h5>
+                            <p class="card-text text-muted mb-1">Saldo Disponible</p>
+                            <h2 class="text-success fw-bold">S/ @item.Saldo</h2>
+
+                            <span class="badge @(item.Estado == "ACTIVA" ? "bg-success" : "bg-danger")">
+                                @item.Estado
+                            </span>
+                        </div>
+
+                        <div class="card-footer bg-transparent border-primary pb-3">
+                            <div class="d-grid gap-2">
+
+                                @if (item.Estado == "ACTIVA")
+                                {
+                                    <a asp-controller="Recargas"
+                                       asp-action="Index"
+                                       asp-route-idTarjetaSeleccionada="@item.IdTarjeta"
+                                       class="btn btn-success">
+                                        Recargar Saldo
+                                    </a>
+                                }
+                                else
+                                {
+                                    <button class="btn btn-secondary" disabled>Recarga Bloqueada</button>
+                                }
+
+                                <a asp-action="Historial"
+                                   asp-route-id="@item.IdTarjeta"
+                                   class="btn btn-outline-secondary">
+                                    Ver Movimientos
+                                </a>
+
+                                <form asp-action="CambiarEstado" asp-route-id="@item.IdTarjeta" method="post">
+                                    @if (item.Estado == "ACTIVA")
+                                    {
+                                        <button type="submit" class="btn btn-outline-danger w-100 mt-2"
+                                                onclick="return confirm('¿Estás seguro de bloquear esta tarjeta? No podrás usarla para viajar.');">
+                                            <i class="bi bi-lock-fill"></i> Bloquear
+                                        </button>
+                                    }
+                                    else
+                                    {
+                                        <button type="submit" class="btn btn-warning w-100 mt-2 text-dark">
+                                            <i class="bi bi-unlock-fill"></i> Reactivar
+                                        </button>
+                                    }
+                                </form>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

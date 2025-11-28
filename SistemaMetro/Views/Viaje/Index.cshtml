@@ -1,0 +1,52 @@
+﻿@{
+    ViewData["Title"] = "Simular Viaje";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card shadow border-info">
+                <div class="card-header bg-info text-white text-center">
+                    <h4><i class="bi bi-train-front"></i> Molinete Virtual</h4>
+                </div>
+                <div class="card-body text-center">
+
+                    <p class="lead">Selecciona tu tarjeta para ingresar a la estación.</p>
+
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger">
+                            <i class="bi bi-x-circle-fill"></i> @ViewBag.Error
+                        </div>
+                    }
+
+                    @if (ViewBag.Exito != null)
+                    {
+                        <div class="alert alert-success">
+                            <i class="bi bi-check-circle-fill"></i> @ViewBag.Exito
+                        </div>
+                    }
+
+                    <form asp-action="ProcesarViaje" method="post">
+
+                        <div class="mb-4 text-start">
+                            <label class="form-label fw-bold">Tarjeta a utilizar:</label>
+                            <select name="IdTarjeta" class="form-select form-select-lg" asp-items="ViewBag.Tarjetas"></select>
+                            <small class="text-muted">Se aplicará la tarifa según el tipo de tarjeta.</small>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg p-3">
+                                <i class="bi bi-broadcast"></i> VALIDAR INGRESO
+                            </button>
+                            <a asp-controller="Home" asp-action="Index" class="btn btn-link">Volver al inicio</a>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
